@@ -9,8 +9,8 @@
 <link rel="canonical" href="https://hepeng-liu.github.io/">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2076%2076%22%3E%3Crect%20width%3D%2276%22%20height%3D%2276%22%20rx%3D%2215%22%20fill%3D%22%23101113%22%2F%3E%3Cpath%20transform%3D%22translate%285%2025%29%22%20fill%3D%22%23f6f7f9%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0%200H5.8V10.3H15V0H20.8V26H15V15.6H5.8V26H0Z%20M24%2026V0H35.2C41.2%200%2045%203.6%2045%209.1S41.2%2018.2%2035.2%2018.2H29.8V26Z%20M29.8%2013.2H35C37.6%2013.2%2039.2%2011.7%2039.2%209.1S37.6%205%2035%205H29.8Z%20M47.6%200H53.4V20.8H66L63.5%2026H47.6Z%22%2F%3E%3C%2Fsvg%3E">
 <link rel="stylesheet" href="./style.css?v=45">
-<link rel="stylesheet" href="./atlas.css?v=44">
-  <script src="./sculpture.js?v=42" defer></script>  <script src="./languages.js?v=45" defer></script>  <script src="./site.js?v=44" defer></script>  <script src="./atlas.js?v=44" defer></script></head>
+<link rel="stylesheet" href="./atlas.css?v=46">
+  <script src="./sculpture.js?v=42" defer></script>  <script src="./languages.js?v=46" defer></script>  <script src="./site.js?v=44" defer></script>  <script src="./atlas.js?v=44" defer></script></head>
 <body>
 <a class="skip" href="#intro">跳至个人介绍</a>
 <div id="top"></div>
@@ -233,59 +233,59 @@
 <button class="work-card paper-card" type="button" data-work="measurement" aria-haspopup="dialog" data-era="recent">
 <span class="artwork"><img src="./assets/cover-measurement.webp" alt="" loading="lazy" width="1350" height="1800" decoding="async"></span>
 <span class="card-caption"><span><strong>保留变形趋势的低秩去噪<svg class="paper-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16 16 4M5 4h11v11"/></svg></strong><small>Measurement · 2026</small><span class="journal-metrics"><span class="metric tier"><b>二区 · TOP 期刊</b><span class="metric-year" data-en-year="2025">2026</span></span><span class="metric impact"><b>IF 6.1</b><span class="metric-year">2025</span></span></span></span><span class="medium">通讯作者</span></span>
-<span class="paper-summary">用低秩重构去噪，再用 DeepLIFT 解释预测。四个测点的位移预测误差（RMSE）平均降低 43.2%。</span>
+<span class="paper-summary">1D-Spectrum–BiGRU 通过低秩去噪预测大坝接缝次日位移。相比直接使用原始数据的 BiGRU，四个测点的均方根误差（RMSE）平均降低 43.2%。</span>
 </button>
 <template id="detail-measurement">
 <div class="case-intro">
 <p class="venue">Measurement · 2026.10.30 在线发表 · 通讯作者</p>
 <h2 id="case-title">保留变形趋势的低秩去噪</h2>
 <span class="journal-metrics"><a class="metric tier" href="https://journalcompass.com/journals/measurement-02632241.html" data-en-href="https://journalcompass.com/en/journals/measurement-02632241.html" target="_blank" rel="noopener"><b>二区 · TOP 期刊</b><span class="metric-year" data-en-year="2025">2026</span></a><a class="metric impact" href="https://shop.elsevier.com/journals/measurement/0263-2241" target="_blank" rel="noopener"><b>IF 6.1</b><span class="metric-year">2025</span></a></span>
-<h3 class="method-label">方法创新</h3><p id="case-summary">将低秩重构限定在训练期，分离监测噪声与长期变形趋势，避免未来观测参与去噪。再把 BiGRU 与 DeepLIFT 结合，逐时刻追踪温度、时效和历史位移对接缝变形预测的贡献。</p>
+<h3 class="method-label">方法创新</h3><p id="case-summary">为避免去噪时引入未来观测，所提方法仅对训练序列进行 1D-Spectrum 低秩重构。双向门控循环单元（BiGRU）利用过去 30 天的数据预测次日接缝位移，并用 DeepLIFT 分析温度、时效和历史位移对每次预测的贡献。</p>
+<h3 class="method-label">主要结果</h3><p class="paper-finding">在相同的训练集和测试集上，与直接使用原始数据的 BiGRU 相比，四个测点的 RMSE 降幅为 33.5% 至 48.9%，平均为 43.2%。在 J12-3 测点，模型更依赖输入窗口末端的近期观测。</p>
 </div>
 <div class="paper-actions"><a class="source-link" href="https://doi.org/10.1016/j.measurement.2026.123667" target="_blank" rel="noopener"><span class="read-action">阅读论文<svg class="paper-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16 16 4M5 4h11v11"/></svg></span><span class="doi">DOI 10.1016/j.measurement.2026.123667</span></a></div>
 <div class="case-body">
 <div class="citation"><h3>Interpretable deep learning for dam structural response prediction using low-rank denoising reconstruction</h3><p>Zhi-Yao Lu, <strong>He-Peng Liu</strong></p><p>Measurement 294 (2027) 123667</p></div>
-<p>研究仅对训练数据进行 1D-Spectrum 低秩重构，按时间顺序检验预测表现。在四个监测点上，与直接使用原始数据的 BiGRU 相比，均方根误差平均降低 43.2%。对 J12-3 测点的归因分析显示，模型更依赖输入窗口末端的近期观测。</p>
 </div>
 <figure class="method-plate"><div class="figure-scroll"><img src="./assets/method-measurement.webp" alt="低秩去噪、BiGRU 预测与 DeepLIFT 解释流程" width="2671" height="3056" decoding="async"></div>
 <figcaption><span>低秩去噪、BiGRU 预测与 DeepLIFT 解释流程</span><button type="button" class="zoom" aria-haspopup="dialog" aria-controls="photo">查看大图</button></figcaption></figure>
 </template>
 <button class="work-card paper-card" type="button" data-work="eswa" aria-haspopup="dialog" data-era="recent">
 <span class="artwork"><img src="./assets/cover-eswa.webp" alt="" loading="lazy" width="1350" height="1800" decoding="async"></span>
-<span class="card-caption"><span><strong>后验引导的贝叶斯反演<svg class="paper-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16 16 4M5 4h11v11"/></svg></strong><small>Expert Systems with Applications · 2026</small><span class="journal-metrics"><span class="metric tier"><b>一区 · TOP 期刊</b><span class="metric-year" data-en-year="2025">2026</span></span><span class="metric impact"><b>IF 9.4</b><span class="metric-year">2025</span></span></span></span><span class="medium">第一作者</span></span>
-<span class="paper-summary">EC-VBI-Net 用后验分布指导追加仿真，百维反演的相对重建误差从 13.6% 降至 6.90%。</span>
+<span class="card-caption"><span><strong>后验引导的贝叶斯反演<svg class="paper-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16 16 4M5 4h11v11"/></svg></strong><small>Expert Systems with Applications · 2026</small><span class="journal-metrics"><span class="metric tier"><b>一区 · TOP 期刊</b><span class="metric-year" data-en-year="2025">2026</span></span><span class="metric ccf zh-only"><b>CCF C 类</b><span class="metric-year">2026</span></span><span class="metric impact"><b>IF 9.4</b><span class="metric-year">2025</span></span></span></span><span class="medium">第一作者</span></span>
+<span class="paper-summary">EC-VBI-Net 利用后验分布校正代理模型。在百维扩散场反演中，同样追加 400 次仿真，相对重建误差由随机采样的 10.8% 降至 6.90%。</span>
 </button>
 <template id="detail-eswa">
 <div class="case-intro">
 <p class="venue">Expert Systems with Applications · 2026.10.25 在线发表 · 第一作者</p>
 <h2 id="case-title">后验引导的贝叶斯反演</h2>
-<span class="journal-metrics"><a class="metric tier" href="https://journalcompass.com/journals/expert-systems-with-applications-09574174.html" data-en-href="https://journalcompass.com/en/journals/expert-systems-with-applications-09574174.html" target="_blank" rel="noopener"><b>一区 · TOP 期刊</b><span class="metric-year" data-en-year="2025">2026</span></a><a class="metric impact" href="https://shop.elsevier.com/journals/expert-systems-with-applications/0957-4174" target="_blank" rel="noopener"><b>IF 9.4</b><span class="metric-year">2025</span></a></span>
-<h3 class="method-label">方法创新</h3><p id="case-summary">EC-VBI-Net 将物理代理模型的误差与变分近似误差分开处理。它沿当前后验分布选择少量参数点，用物理模型校验预测，再按协方差加权的偏差决定是否继续修正代理模型。这样可以把昂贵的计算集中到影响反演结果的区域。</p>
+<span class="journal-metrics"><a class="metric tier" href="https://journalcompass.com/journals/expert-systems-with-applications-09574174.html" data-en-href="https://journalcompass.com/en/journals/expert-systems-with-applications-09574174.html" target="_blank" rel="noopener"><b>一区 · TOP 期刊</b><span class="metric-year" data-en-year="2025">2026</span></a><a class="metric ccf zh-only" href="https://www.ccf.org.cn/Academic_Evaluation/AI/#16462" target="_blank" rel="noopener"><b>CCF C 类</b><span class="metric-year">2026</span></a><a class="metric impact" href="https://shop.elsevier.com/journals/expert-systems-with-applications/0957-4174" target="_blank" rel="noopener"><b>IF 9.4</b><span class="metric-year">2025</span></a></span>
+<h3 class="method-label">方法创新</h3><p id="case-summary">EC-VBI-Net 区分高维贝叶斯反演中的变分近似误差与代理模型误差。所提方法从当前后验分布中选取参数样本，调用物理模型检验代理模型的预测，再根据协方差加权误差决定何时停止校正。</p>
+<h3 class="method-label">主要结果</h3><p class="paper-finding">在百维扩散场反演中，固定代理模型的相对重建误差为 13.6%。追加 400 次仿真后，随机采样将误差降至 10.8%，后验引导采样则降至 6.90%。在广州塔案例中，平均绝对频率误差由 6.11% 降至 4.02%。</p>
 </div>
 <div class="paper-actions"><a class="source-link" href="https://doi.org/10.1016/j.eswa.2026.134844" target="_blank" rel="noopener"><span class="read-action">阅读论文<svg class="paper-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16 16 4M5 4h11v11"/></svg></span><span class="doi">DOI 10.1016/j.eswa.2026.134844</span></a></div>
 <div class="case-body">
 <div class="citation"><h3>Error-controlled posterior-adaptive neural-networked variational Bayesian inference: A trustworthy and fast paradigm for high-dimensional Bayesian inverse problems</h3><p><strong>He-Peng Liu</strong>, Ming-Li Chen</p><p>Expert Systems with Applications 334 (2027) 134844</p></div>
-<p>研究将代理模型误差与变分近似误差分开分析，并在百维扩散场和广州塔两个案例中检验方法。与固定代理模型相比，扩散场的相对重建误差从 13.6% 降至 6.90%，广州塔的平均绝对频率误差从 6.11% 降至 4.02%。</p>
 </div>
 <figure class="method-plate"><div class="figure-scroll"><img src="./assets/method-eswa.webp" alt="EC-VBI-Net 架构与后验引导的误差控制" width="2671" height="1481" decoding="async"></div>
 <figcaption><span>EC-VBI-Net 架构与后验引导的误差控制</span><button type="button" class="zoom" aria-haspopup="dialog" aria-controls="photo">查看大图</button></figcaption></figure>
 </template>
 <button class="work-card paper-card" type="button" data-work="aei" aria-haspopup="dialog" data-era="recent">
 <span class="artwork"><img src="./assets/cover-aei.webp" alt="" loading="lazy" width="1350" height="1800" decoding="async"></span>
-<span class="card-caption"><span><strong>随数据流更新的大坝变形预测<svg class="paper-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16 16 4M5 4h11v11"/></svg></strong><small>Advanced Engineering Informatics · 2026</small><span class="journal-metrics"><span class="metric tier"><b>一区 · TOP 期刊</b><span class="metric-year" data-en-year="2025">2026</span></span><span class="metric impact"><b>IF 11.5</b><span class="metric-year">2025</span></span></span></span><span class="medium">第一作者</span></span>
-<span class="paper-summary">MI-BBL 随数据流更新位移预测和区间，无需反复重训。</span>
+<span class="card-caption"><span><strong>随数据流更新的大坝变形预测<svg class="paper-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16 16 4M5 4h11v11"/></svg></strong><small>Advanced Engineering Informatics · 2026</small><span class="journal-metrics"><span class="metric tier"><b>一区 · TOP 期刊</b><span class="metric-year" data-en-year="2025">2026</span></span><span class="metric ccf zh-only"><b>CCF B 类</b><span class="metric-year">2026</span></span><span class="metric impact"><b>IF 11.5</b><span class="metric-year">2025</span></span></span></span><span class="medium">第一作者</span></span>
+<span class="paper-summary">MI-BBL 递推更新大坝位移预测，无需反复训练。在 68 个测试样本上，累计更新时间从滑动窗口重训练的 2.93 秒缩短至 0.70 秒，RMSE 降低了 31.2%。</span>
 </button>
 <template id="detail-aei">
 <div class="case-intro">
 <p class="venue">Advanced Engineering Informatics · 2026.09.10 在线发表 · 第一作者</p>
 <h2 id="case-title">随数据流更新的大坝变形预测</h2>
-<span class="journal-metrics"><a class="metric tier" href="https://journalcompass.com/journals/advanced-engineering-informatics-14740346.html" data-en-href="https://journalcompass.com/en/journals/advanced-engineering-informatics-14740346.html" target="_blank" rel="noopener"><b>一区 · TOP 期刊</b><span class="metric-year" data-en-year="2025">2026</span></a><a class="metric impact" href="https://shop.elsevier.com/journals/advanced-engineering-informatics/1474-0346" target="_blank" rel="noopener"><b>IF 11.5</b><span class="metric-year">2025</span></a></span>
-<h3 class="method-label">方法创新</h3><p id="case-summary">MI-BBL 用水压、季节、时效和历史位移描述变形规律，再用宽度学习拟合非线性残差。新观测到来时，贝叶斯输出层递推更新，省去反复训练整段历史数据的开销。异方差模型让预测区间随观测噪声变化。</p>
+<span class="journal-metrics"><a class="metric tier" href="https://journalcompass.com/journals/advanced-engineering-informatics-14740346.html" data-en-href="https://journalcompass.com/en/journals/advanced-engineering-informatics-14740346.html" target="_blank" rel="noopener"><b>一区 · TOP 期刊</b><span class="metric-year" data-en-year="2025">2026</span></a><a class="metric ccf zh-only" href="https://www.ccf.org.cn/Academic_Evaluation/DM_CS/#16437" target="_blank" rel="noopener"><b>CCF B 类</b><span class="metric-year">2026</span></a><a class="metric impact" href="https://shop.elsevier.com/journals/advanced-engineering-informatics/1474-0346" target="_blank" rel="noopener"><b>IF 11.5</b><span class="metric-year">2025</span></a></span>
+<h3 class="method-label">方法创新</h3><p id="case-summary">所提出的机理引导增量贝叶斯宽度学习模型（MI-BBL）先描述水压、季节、时效和历史位移对坝体变形的影响，再用宽度学习拟合非线性残差。贝叶斯输出层随监测数据流递推更新，异方差模型使预测区间随噪声水平调整。</p>
+<h3 class="method-label">主要结果</h3><p class="paper-finding">在 68 个在线测试样本上，与滑动窗口重训练相比，累计更新时间由 2.93 秒缩短至 0.70 秒，位移预测 RMSE 由 1.029 毫米降至 0.708 毫米。预测区间更窄，覆盖率由 91.3% 提高至 94.2%。</p>
 </div>
 <div class="paper-actions"><a class="source-link" href="https://doi.org/10.1016/j.aei.2026.105269" target="_blank" rel="noopener"><span class="read-action">阅读论文<svg class="paper-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16 16 4M5 4h11v11"/></svg></span><span class="doi">DOI 10.1016/j.aei.2026.105269</span></a></div>
 <div class="case-body">
 <div class="citation"><h3>Mechanism-guided incremental Bayesian broad learning for probabilistic dam deformation prediction</h3><p><strong>He-Peng Liu</strong>, Ming-Li Chen</p><p>Advanced Engineering Informatics 77 (2027) 105269</p></div>
-<p>模型将水压、季节、时效和历史位移纳入贝叶斯宽度学习。在主案例的在线对比中，相比滑动窗口重训练，递推更新将累计更新时间从 2.93 秒缩短至 0.70 秒。在另一座在役大坝的三个测点上，平均均方根误差为 0.185 毫米，平均决定系数为 0.968。</p>
 </div>
 <figure class="method-plate"><div class="figure-scroll"><img src="./assets/method-aei.webp" alt="MI-BBL 的概率预测与递推更新流程" width="2300" height="2204" decoding="async"></div>
 <figcaption><span>MI-BBL 的概率预测与递推更新流程</span><button type="button" class="zoom" aria-haspopup="dialog" aria-controls="photo">查看大图</button></figcaption></figure>
@@ -293,19 +293,19 @@
 <button class="work-card paper-card" type="button" data-work="yellow" aria-haspopup="dialog" data-era="early">
 <span class="artwork"><img src="./assets/cover-yellow.webp" alt="" loading="lazy" width="1350" height="1894" decoding="async"></span>
 <span class="card-caption"><span><strong>区分大坝监测中的真假异常<svg class="paper-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16 16 4M5 4h11v11"/></svg></strong><small>人民黄河 · 2024</small><span class="journal-metrics"><span class="metric tier"><b>北大核心</b></span><span class="metric impact"><b>维普 IF 2.355</b><span class="metric-year">2026</span></span></span></span><span class="medium">第一作者</span></span>
-<span class="paper-summary">IF-Encoder 比较剔除可疑读数前后的测点相关性，区分传感器误报与真实结构变化。</span>
+<span class="paper-summary">IF-Encoder 结合测点相关性检验，区分真实异常与测量误报。在 R18 测点，所提方法识别出 12 个真实异常中的 11 个，并排除了全部 7 个误报。</span>
 </button>
 <template id="detail-yellow">
 <div class="case-intro">
 <p class="venue">人民黄河 · 2024 · 第一作者</p>
 <h2 id="case-title">区分大坝监测中的真假异常</h2>
 <span class="journal-metrics"><a class="metric tier" href="https://www.cqvip.com/journal/search?code=s_122105%26s_122209&amp;page=1" target="_blank" rel="noopener"><b>北大核心</b></a><a class="metric impact" href="https://www.cqvip.com/journal/search?code=s_122105%26s_122209&amp;page=1" target="_blank" rel="noopener"><b>维普 IF 2.355</b><span class="metric-year">2026</span></a></span>
-<h3 class="method-label">方法创新</h3><p id="case-summary">IF-Encoder 先用孤立森林筛查训练数据，再用 ConvLSTM 编码器和解码器学习测点之间的关系，通过重构残差定位可疑读数。逐个比较剔除这些读数前后的测点相关性，区分数据错误与可能反映结构变化的真实异常。</p>
+<h3 class="method-label">方法创新</h3><p id="case-summary">IF-Encoder 先用孤立森林筛查训练数据，再用 ConvLSTM 编码器和解码器重构多测点序列。重构残差用于定位可疑读数。通过比较剔除该读数前后的测点相关性，进一步判断异常来自结构响应还是测量误差。</p>
+<h3 class="method-label">主要结果</h3><p class="paper-finding">在 R18 测点，IF-Encoder 的异常检测查准率为 94.4%，查全率为 89.5%。以 R25 为参照测点，相关性检验正确鉴定了 12 个真实异常中的 11 个和全部 7 个虚假异常。</p>
 </div>
 <div class="paper-actions"><a class="source-link" href="https://opaj.napstic.cn/periodicalArticle/0120241002536086" target="_blank" rel="noopener"><span class="read-action">阅读论文<svg class="paper-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16 16 4M5 4h11v11"/></svg></span><span class="doi">DOI 10.3969/j.issn.1000-1379.2024.10.026</span></a></div>
 <div class="case-body">
 <div class="citation"><h3>基于 IF-Encoder 的大坝监测异常数据检测算法</h3><p><strong>刘鹤鹏</strong>、李登华、丁勇</p><p>人民黄河，2024，46(10)，148–153</p></div>
-<p>论文案例中，真实异常与虚假异常的鉴定准确率分别为 92% 和 100%。</p>
 </div>
 <div class="workflow"><h3>IF-Encoder 异常鉴别流程</h3><div class="step">孤立森林初筛多测点数据，构建训练集</div><span class="arrow" aria-hidden="true">↓</span><div class="step">用多个时间窗构造相关性矩阵，再用 ConvLSTM 编码和重构</div><span class="arrow" aria-hidden="true">↓</span><div class="step">用三倍标准差准则筛查重构残差，定位可疑读数</div><span class="arrow" aria-hidden="true">↓</span><div class="step">移除可疑读数后，相关测点间的 Pearson 相关性如何变化？</div><span class="arrow" aria-hidden="true">↓</span><div class="branches"><div class="branch"><b>相关性增强</b>提示虚假异常</div><div class="branch"><b>不变或减弱</b>可能是真实变化</div></div><small>根据原文第 1、2 节整理</small></div><figure class="method-plate"><div class="figure-scroll"><img src="./assets/method-yellow.webp" alt="IF-Encoder 中改进的编码器与重构流程" width="2333" height="1379" decoding="async"></div>
 <figcaption><span>IF-Encoder 中改进的编码器与重构流程</span><button type="button" class="zoom" aria-haspopup="dialog" aria-controls="photo">查看大图</button></figcaption></figure>
@@ -313,19 +313,19 @@
 <button class="work-card paper-card" type="button" data-work="yangtze" aria-haspopup="dialog" data-era="early">
 <span class="artwork"><img src="./assets/cover-yangtze.webp" alt="" loading="lazy" width="1350" height="1910" decoding="async"></span>
 <span class="card-caption"><span><strong>多测点协同填补缺失记录<svg class="paper-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16 16 4M5 4h11v11"/></svg></strong><small>人民长江 · 2023</small><span class="journal-metrics"><span class="metric tier"><b>北大核心</b></span><span class="metric impact"><b>维普 IF 2.602</b><span class="metric-year">2026</span></span></span></span><span class="medium">第一作者</span></span>
-<span class="paper-summary">结合测点相关性与缺测时段，逐轮填补多个传感器同时缺失的记录。</span>
+<span class="paper-summary">所提算法利用测点间的相关性，逐轮补全多处同时缺失的记录。在缺失率为 1% 的六组试验中，平均 RMSE 比 K 近邻法低 18.53%，比线性插值法低 26.94%。</span>
 </button>
 <template id="detail-yangtze">
 <div class="case-intro">
 <p class="venue">人民长江 · 2023 · 第一作者</p>
 <h2 id="case-title">多测点协同填补缺失记录</h2>
 <span class="journal-metrics"><a class="metric tier" href="https://www.cqvip.com/journal/search?code=s_122105%26s_122209&amp;page=1" target="_blank" rel="noopener"><b>北大核心</b></a><a class="metric impact" href="https://www.cqvip.com/journal/search?code=s_122105%26s_122209&amp;page=1" target="_blank" rel="noopener"><b>维普 IF 2.602</b><span class="metric-year">2026</span></a></span>
-<h3 class="method-label">方法创新</h3><p id="case-summary">结合测点间的皮尔逊相关系数和缺测时段的重叠情况，为每个目标测点选择辅助测点。每轮填补后重新计算相关性，让恢复的数据参与下一轮预测。对仍未填补的时段，逐步放宽相关性门槛。</p>
+<h3 class="method-label">方法创新</h3><p id="case-summary">算法根据皮尔逊相关系数和缺测时段的重叠程度，为目标测点选择辅助测点。每轮填补后重新估计测点间的相关性，让已恢复的记录参与下一轮预测，并逐步放宽相关性阈值以填补剩余空缺。</p>
+<h3 class="method-label">主要结果</h3><p class="paper-finding">基于实测记录构造了 12 种缺失情形，涵盖连续、离散和混合缺失。在缺失率为 1% 的六组试验中，平均 RMSE 为 4.32，低于 K 近邻法的 5.30 和线性插值法的 5.91。实测案例中，填补结果还原了 R23 测点位移的周期性变化。</p>
 </div>
 <div class="paper-actions"><a class="source-link" href="https://opaj.napstic.cn/periodicalArticle/0120231001814272" target="_blank" rel="noopener"><span class="read-action">阅读论文<svg class="paper-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16 16 4M5 4h11v11"/></svg></span><span class="doi">DOI 10.16232/j.cnki.1001-4179.2023.09.032</span></a></div>
 <div class="case-body">
 <div class="citation"><h3>融合多测点数据相关性的大坝监测历史数据填补</h3><p><strong>刘鹤鹏</strong>、李登华、丁勇</p><p>人民长江，2023，54(9)，245–251</p></div>
-<p>研究用实测数据构造了 12 类缺失情形，分别考察缺失率、缺失值集中程度和离散程度对填补精度的影响。</p>
 </div>
 <figure class="method-plate"><div class="figure-scroll"><img src="./assets/method-yangtze.webp" alt="融合多测点相关性的缺失值填补流程" width="1486" height="2496" decoding="async"></div>
 <figcaption><span>融合多测点相关性的缺失值填补流程</span><button type="button" class="zoom" aria-haspopup="dialog" aria-controls="photo">查看大图</button></figcaption></figure>
@@ -333,14 +333,15 @@
 <button class="work-card paper-card" type="button" data-work="applied" aria-haspopup="dialog" data-era="early">
 <span class="artwork"><img src="./assets/cover-applied.webp" alt="" loading="lazy" width="1350" height="1910" decoding="async"></span>
 <span class="card-caption"><span><strong>把环境时滞纳入大坝变形预测<svg class="paper-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16 16 4M5 4h11v11"/></svg></strong><small>Applied Sciences · 2023</small><span class="journal-metrics"><span class="metric tier"><b>三区</b><span class="metric-year" data-en-year="2025">2026</span></span><span class="metric impact"><b>IF 2.9</b><span class="metric-year">2025</span></span></span></span><span class="medium">第一作者</span></span>
-<span class="paper-summary">先估计水位变化与坝体响应之间的时滞，再用多头注意力和 ConvLSTM 预测多尺度变形。</span>
+<span class="paper-summary">MHA-ConvLSTM 将库水位变化与坝体变形之间的时滞纳入预测。在 EX1–3 测点，位移预测 RMSE 比标准 LSTM 低 72.5%。</span>
 </button>
 <template id="detail-applied">
 <div class="case-intro">
 <p class="venue">Applied Sciences · 2023 · 第一作者</p>
 <h2 id="case-title">把环境时滞纳入大坝变形预测</h2>
 <span class="journal-metrics"><a class="metric tier" href="https://journalcompass.com/journals/applied-sciences-basel-20763417.html" data-en-href="https://www.mdpi.com/journal/applsci/stats" target="_blank" rel="noopener"><b>三区</b><span class="metric-year" data-en-year="2025">2026</span></a><a class="metric impact" href="https://www.mdpi.com/journal/applsci/imprint" target="_blank" rel="noopener"><b>IF 2.9</b><span class="metric-year">2025</span></a></span>
-<h3 class="method-label">方法创新</h3><p id="case-summary">先用信号分解与相位交叉熵估计水位变化传递到坝体位移的时滞，再把滞后水位引入水压、季节与时效模型。多头注意力与 ConvLSTM 进一步提取不同时间尺度上的变形特征。</p>
+<h3 class="method-label">方法创新</h3><p id="case-summary">先用信号分解和相位交叉熵估计库水位变化与坝体位移之间的时滞，再将滞后水位引入水压、季节与时效模型。所提 MHA-ConvLSTM 模型利用多头注意力和卷积长短期记忆网络，提取不同时间尺度上的变形特征。</p>
+<h3 class="method-label">主要结果</h3><p class="paper-finding">在 EX1–2 测点，坝体位移相对库水位变化滞后 11 天。在 EX1–3 测点的消融试验中，与标准 LSTM 相比，所提模型将 RMSE 降低了 72.5%，归一化平均绝对百分比误差降低了 57.5%。</p>
 </div>
 <div class="paper-actions"><a class="source-link" href="https://www.mdpi.com/2076-3417/13/14/8538" target="_blank" rel="noopener"><span class="read-action">阅读论文<svg class="paper-arrow" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16 16 4M5 4h11v11"/></svg></span><span class="doi">DOI 10.3390/app13148538</span></a></div>
 <div class="case-body">
@@ -350,7 +351,7 @@
 <figcaption><span>考虑环境因素时滞的 MHA-ConvLSTM 预测流程</span><button type="button" class="zoom" aria-haspopup="dialog" aria-controls="photo">查看大图</button></figcaption></figure>
 </template>
 </div>
-<details class="metric-guide"><summary>期刊指标说明</summary><p>中文页展示较高的大类分区，TOP 期刊标记与所示分区采用同一年度、同一来源。点击论文详情中的标签可查看出处。</p><p>英文页采用 JCR 学科分区，跨学科期刊取最高分区。Applied Sciences 在综合工程学科为 Q2。JCR 分区与国际期刊 IF 均采用 2026 年发布的 2025 年数据。</p><p>中文期刊保留北大核心标记，另列维普 2026 版影响因子。维普 IF 与国际期刊 IF 的统计口径不同。</p></details>
+<details class="metric-guide"><summary>期刊指标说明</summary><p>中文分区与 TOP 标记采用 2026 年大类分区。点击论文详情中的期刊标签可查看来源。</p><p class="zh-only">CCF 分类依据中国计算机学会 2026 年发布的第七版推荐目录，仅标注收录的期刊。CCF 分类与期刊分区独立，同一篇论文只统计一次。</p><p>英文分区采用 JCR 最高学科分区。JCR 分区和国际期刊 IF 均采用 2026 年发布的 2025 年数据。</p><p>中文核心期刊按《中文核心期刊要目总览》标注。维普 2026 版影响因子与国际期刊 IF 的统计口径不同。</p></details>
 </section>
 <section class="network" id="partners" tabindex="-1" aria-labelledby="partners-title">
 <div class="network-inner">
@@ -414,12 +415,14 @@
 <div>
 <h2 id="case-title">教育与研究方向</h2>
 <p>劉鶴鵬 · Hepeng Liu</p>
+<a class="source-link" href="mailto:hpliu130896@gmail.com">hpliu130896@gmail.com<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20 20 4M4.5 4H20v15.5"/></svg></a>
 </div>
 <img class="portrait" src="./assets/portrait.webp" alt="He-Peng Liu" width="1122" height="1402" style="height:auto;object-fit:contain" decoding="async">
 </div>
-<p id="case-summary">我的研究聚焦于结构健康监测中的概率机器学习、数据流建模与不确定性量化。</p>
-<p>我已发表期刊论文 6 篇，其中以第一作者发表 5 篇，以通讯作者发表 1 篇。</p>
-<p><a class="source-link" href="mailto:hpliu130896@gmail.com">hpliu130896@gmail.com<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20 20 4M4.5 4H20v15.5"/></svg></a></p><dl class="timeline">
+<div class="study-block"><h3>研究方向</h3><p id="case-summary">我的研究聚焦于结构健康监测中的贝叶斯推断与概率机器学习。我利用连续监测数据识别异常、预测结构响应并量化预测的不确定性，同时研究如何通过自适应代理模型加速高维参数反演。</p></div>
+<div class="study-block publications"><h3>期刊论文<span class="study-count">共 6 篇</span></h3><p>以第一作者发表 5 篇，其中一区 TOP 期刊 2 篇、三区期刊 1 篇、北大核心期刊 2 篇。</p><p>另以通讯作者在二区 TOP 期刊 Measurement 发表 1 篇。</p></div>
+<h3 class="study-education">教育经历</h3>
+<dl class="timeline">
 <div><dt>2024.08 至今</dt><dd><strong>澳门大学 · 土木工程博士在读</strong><span>土木及环境工程系、智慧城市物联网全国重点实验室</span></dd></div>
 <div><dt>2021.09–2024.04</dt><dd><strong>南京理工大学 · 土木工程硕士</strong><span>中国南京</span></dd></div>
 </dl></div>
