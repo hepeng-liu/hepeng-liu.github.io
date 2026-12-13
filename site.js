@@ -10,6 +10,9 @@
   if (requested === 'en' || requested === 'zh') language = requested;
   const choose = (zh, en) => language === 'en' ? en : zh;
   const label = key => choose(key, words[key] || key);
+  function setImage(img, src) {
+    if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+  }
 
   // Bind the original text nodes once. Switching languages preserves open
   // details, keyboard focus and the zoom level of each image.
@@ -32,6 +35,11 @@
           updates.push(() => el.setAttribute(attr,label(original)));
         }
       }
+    }
+    // Keep the two immutable sources even after several language changes.
+    for (const image of scope.querySelectorAll('img[data-en-src]')) {
+      const zh = image.getAttribute('src'), en = image.dataset.enSrc;
+      updates.push(() => setImage(image, choose(zh, en)));
     }
     // The English quartile can have a different data year and source.
     // Scope the year change to the ranking so publication and IF years stay intact.
@@ -707,6 +715,9 @@
   function refreshDetail() {
     if (!opener) return;
     renderDetail();
+    const artwork = caseContent.querySelector('img[data-card-image]');
+    if (artwork) setImage(artwork, opener.querySelector('.artwork img').getAttribute('src'));
+    if (photo.open && source) syncPhoto(source);
     const section = opener.closest('section').id;
     viewerLabel.textContent = label({papers:'研究论文',projects:'技术作品',profile:'我的经历'}[section]);
   }
@@ -850,13 +861,16 @@
     dx=x-(x-dx)*k; dy=y-(y-dy)*k; z*=k;
     renderPhoto(ms);
   }
+  function syncPhoto(image) {
+    setImage(picture, image.getAttribute('src'));
+    picture.alt=image.alt;
+    photo.querySelector('#photo-caption').textContent=image.closest('figure').querySelector('figcaption span').textContent;
+  }
   function openPhoto(image,button) {
     if (photo.open || !image.naturalWidth || !dialog.open) return;
     source=image; returnButton=button; scrollBefore=dialog.scrollTop;
     closing=false; z=1; dx=dy=0; lastTap=gesture=null; fingers.clear();
-    picture.src=image.currentSrc || image.src;
-    picture.alt=image.alt;
-    photo.querySelector('#photo-caption').textContent=image.closest('figure').querySelector('figcaption span').textContent;
+    syncPhoto(image);
     photo.showModal();
     fitDimensions();
     const start=originPose();
@@ -890,7 +904,7 @@
     if (!trigger) return;
     const figure=trigger.closest('figure'), image=figure.querySelector('.figure-scroll img');
     const show=()=>{if (image.isConnected) openPhoto(image,figure.querySelector('.zoom'));};
-    if (image.naturalWidth) show(); else image.decode().then(show,()=>{});
+    if (image.complete && image.naturalWidth) show(); else image.decode().then(show,()=>{});
   });
   closePhoto.addEventListener('click',dismissPhoto);
   photo.addEventListener('cancel',e=>{e.preventDefault();dismissPhoto();});
@@ -999,9 +1013,7 @@
     opener = card;
     const template = document.getElementById('detail-' + card.dataset.work);
     const content = template.content.cloneNode(true);
-    // Reuse the original artwork, including in the single-file offline edition.
-    const artwork = content.querySelector('img[data-card-image]');
-    if (artwork) artwork.src = card.querySelector('.artwork img').src;
+    dialog.dataset.section = card.closest('section').id;
     caseContent.replaceChildren(content);
     renderDetail = bindLanguage(caseContent);
     refreshDetail();

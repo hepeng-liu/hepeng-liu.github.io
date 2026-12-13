@@ -9,10 +9,10 @@
   <link rel="canonical" href="https://hepeng-liu.github.io/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2076%2076%22%3E%3Crect%20width%3D%2276%22%20height%3D%2276%22%20rx%3D%2215%22%20fill%3D%22%23101113%22%2F%3E%3Cpath%20transform%3D%22translate%285%2025%29%22%20fill%3D%22%23f6f7f9%22%20fill-rule%3D%22evenodd%22%20d%3D%22M0%200H5.8V10.3H15V0H20.8V26H15V15.6H5.8V26H0Z%20M24%2026V0H35.2C41.2%200%2045%203.6%2045%209.1S41.2%2018.2%2035.2%2018.2H29.8V26Z%20M29.8%2013.2H35C37.6%2013.2%2039.2%2011.7%2039.2%209.1S37.6%205%2035%205H29.8Z%20M47.6%200H53.4V20.8H66L63.5%2026H47.6Z%22%2F%3E%3C%2Fsvg%3E">
   <link rel="stylesheet" href="./style.css?v=32">
-  <link rel="stylesheet" href="./atlas.css?v=32.1">
+  <link rel="stylesheet" href="./atlas.css?v=37">
   <script src="./sculpture.js" defer></script>
-  <script src="./languages.js?v=32" defer></script>
-  <script src="./site.js?v=32" defer></script>
+  <script src="./languages.js?v=37" defer></script>
+  <script src="./site.js?v=37" defer></script>
   <script src="./atlas.js?v=32" defer></script>
 </head>
 <body>
@@ -68,7 +68,7 @@
     <section class="section intro" id="intro" tabindex="-1" aria-labelledby="intro-title">
       <div class="section-head"><h2 id="intro-title">关于我</h2></div>
       <div class="story">
-        <p>我用贝叶斯模型做实时预测，也开发本地多模态 AI 工具。</p>
+        <p>我专注于数据流建模与实时分析，运用贝叶斯推断识别异常、预测趋势并量化不确定性。</p>
       </div>
       <div class="interests">
         <svg class="density" viewBox="0 0 184 40" width="184" height="40" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true" focusable="false">
@@ -95,42 +95,80 @@
       <div class="section-head"><h2 id="projects-title">技术作品</h2></div>
       <div class="gallery">
       <button class="work-card" type="button" data-work="bridge-model" aria-haspopup="dialog">
-        <span class="artwork"><img src="./assets/bridge-model.webp" alt="" loading="lazy" width="1440" height="915" decoding="async"></span>
-        <span class="card-caption"><span><strong>桥梁巡检与监测大模型</strong><small>Qwen3.5 · 多模态推理与规范检索</small></span><span class="medium">本地部署</span><span class="open-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20 20 4M4.5 4H20v15.5"/></svg></span></span>
-        <span class="tool-summary">本地大模型联读巡检照片、规范与传感器记录，回答附原文页码和可复算的公式。</span>
+        <span class="artwork"><img src="./assets/bridge-model-zh.svg" data-en-src="./assets/bridge-model-en.svg" alt="" loading="lazy" width="1440" height="915" decoding="async"></span>
+        <span class="project-field"><svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9V5a2 2 0 0 1 2-2h5m14 0h5a2 2 0 0 1 2 2v4M2 15v4a2 2 0 0 0 2 2h5m14 0h5a2 2 0 0 0 2-2v-4M5 12h4l3-5 4 10 4-10 3 5h4"/></svg>本地推理</span>
+        <span class="card-caption"><strong>桥梁巡检与监测大模型</strong><span class="open-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span>
+        <span class="tool-summary">在本地交叉核对巡检照片、规范条文和传感器记录。引用可追溯到原文页码，计算可逐步复核。</span>
       </button>
       <template id="detail-bridge-model">
-        <div class="case-intro"><p class="venue">Qwen3.5 · 多模态推理与规范检索</p><h2 id="case-title">桥梁巡检与监测大模型</h2><p id="case-summary">系统在本地处理现场照片、语音和传感器记录。工程师可用中文查询巡检图像，检索相关规范，并调用数值计算工具复核监测指标。</p></div>
-        <figure><div class="figure-scroll"><img data-card-image alt="本地桥检工作台首页，提供巡检照片、监测数据和规范条文三个入口" width="1440" height="915" decoding="async"></div>
-        <figcaption><span>实机界面 · 巡检与监测</span><button type="button" class="zoom" aria-haspopup="dialog" aria-controls="photo">查看大图</button></figcaption></figure>
-        <div class="case-body project-story"><h3>可追溯的频率偏差计算</h3><p>在同一工况下，实测频率为 7.666 Hz，基准频率为 6.136 Hz。系统逐项列出输入值与计算式，得到频差 +1.530 Hz、相对偏差 +24.93%。修正任一输入后即可复算。</p></div>
-        <figure><div class="figure-scroll"><img src="./assets/bridge-model-check.webp" alt="桥检助手逐行显示频率差值、比值和相对偏差的计算式" width="1320" height="945" decoding="async"></div>
-        <figcaption><span>实机对话 · 频率复核</span><button type="button" class="zoom" aria-haspopup="dialog" aria-controls="photo">查看大图</button></figcaption></figure>
-        <div class="case-body project-story"><h3>模型与部署</h3><p>系统通过 Ollama 在 Apple 芯片上运行 Qwen3.5 4B 或 9B。经跨桥梁样本对比，最终采用原始模型权重，结合巡检任务指令、本地规范检索与独立数值计算。</p><p>系统按指定时间窗从单测点 CSV 序列提取均方根、峰峰值与绝对峰值。规范检索结果附条文编号和页码，便于独立核验。</p></div>
+        <div class="case-intro">
+          <p class="venue">Qwen3.5 · 规范检索与数值计算</p>
+          <h2 id="case-title">桥梁巡检与监测大模型</h2>
+          <p id="case-summary">工程师可以用语音或文字提问，上传现场照片和监测数据。模型检索本地规范，标出条文编号与页码，并调用独立的计算工具核对读数。</p>
+        </div>
+        <figure>
+          <div class="figure-scroll"><img data-card-image alt="本地桥检工作台首页，提供巡检照片、监测数据和规范条文三个入口" width="1440" height="915" decoding="async"></div>
+          <figcaption><span>工作台示意 · 巡检与监测</span><button type="button" class="zoom" aria-haspopup="dialog" aria-controls="photo">查看大图</button></figcaption>
+        </figure>
+        <div class="case-body frequency-check">
+          <h3>频率偏差复核</h3>
+          <dl>
+            <div><dt>实测频率</dt><dd>7.666 <small>Hz</small></dd></div>
+            <div><dt>基准频率</dt><dd>6.136 <small>Hz</small></dd></div>
+            <div><dt>相对偏差</dt><dd>+24.93<small>%</small></dd></div>
+          </dl>
+          <p>同一工况下，实测频率比基准高出 1.530 Hz。工作台保留原始输入和计算式，修改读数即可复算。</p>
+        </div>
+        <figure>
+          <div class="figure-scroll"><img src="./assets/bridge-model-check-zh.svg" data-en-src="./assets/bridge-model-check-en.svg" loading="lazy" alt="桥检助手逐行显示频率差值、比值和相对偏差的计算式" width="1320" height="945" decoding="async"></div>
+          <figcaption><span>对话示意 · 频率复核</span><button type="button" class="zoom" aria-haspopup="dialog" aria-controls="photo">查看大图</button></figcaption>
+        </figure>
+        <div class="case-body project-notes">
+          <div><h3>模型与部署</h3><p>通过 Ollama 在 Apple 芯片上运行 Qwen3.5 4B 或 9B。对比不同桥梁的样本后，保留原始模型权重，配合巡检任务指令与本地规范检索。</p></div>
+          <div><h3>时序分析</h3><p>从单测点 CSV 记录中选取时间窗，计算均方根、峰峰值与绝对峰值。每项结果都能回到对应的原始读数。</p></div>
+        </div>
       </template>
       <button class="work-card" type="button" data-work="lifecycle-twin" aria-haspopup="dialog">
-        <span class="artwork"><img src="./assets/lifecycle-dashboard.png" alt="" loading="lazy" width="1586" height="992" decoding="async"></span>
-        <span class="card-caption"><span><strong>桥梁全周期数字孪生平台</strong><small>三维可视化 · 有限元分析</small></span><span class="medium">数字孪生</span><span class="open-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20 20 4M4.5 4H20v15.5"/></svg></span></span>
-        <span class="tool-summary">在同一个三维模型中回放施工工序，对照实测与有限元结果，把预警定位到具体构件。</span>
+        <span class="artwork"><img src="./assets/lifecycle-zh.svg" data-en-src="./assets/lifecycle-en.svg" alt="" loading="lazy" width="1586" height="992" decoding="async"></span>
+        <span class="project-field"><svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8 16 1l14 7-14 7zM2 12l14 7 14-7M2 16l14 7 14-7"/></svg>结构监测</span>
+        <span class="card-caption"><strong>桥梁全周期数字孪生平台</strong><span class="open-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span>
+        <span class="tool-summary">在同一个三维模型中回放施工工序、对照实测与有限元预测，并从运营预警定位到具体构件。</span>
       </button>
       <template id="detail-lifecycle-twin">
-        <div class="case-intro"><p class="venue">三维可视化 · 有限元分析</p>
-          <h2 id="case-title">桥梁全周期数字孪生平台</h2><p id="case-summary">平台以构件和测点为索引，将三维可视化、多源监测与有限元分析贯穿施工和运营两个阶段。选定工况与时间窗后，可对照监测值和模型预测，定位偏差出现的时间与位置。</p></div>
-        <figure><div class="figure-scroll"><img data-card-image alt="桥梁数字孪生平台界面，包含三维桥体、施工时间轴、结构响应曲线和预警面板" width="1586" height="992" decoding="async"></div>
-        <figcaption><span>平台界面 · 脱敏展示，数据为模拟值</span><button type="button" class="zoom" aria-haspopup="dialog" aria-controls="photo">查看大图</button></figcaption></figure>
-        <div class="case-body project-story"><h3>施工推演与模型校核</h3><p>沿施工时间轴回放拼装、滑移和支承转换等工序，同步查看应力、位移与多支点同步偏差。工程师可结合有限元结果分析预测残差，复核模型更新前后的响应变化。</p><h3>运营监测与预警处置</h3><p>运营阶段沿用同一构件模型。预警关联测点位置、历史响应和处置记录，便于从全桥状态追踪到局部异常，并记录后续复核结果。</p></div>
+        <div class="case-intro">
+          <p class="venue">三维可视化 · 有限元分析</p>
+          <h2 id="case-title">桥梁全周期数字孪生平台</h2>
+          <p id="case-summary">平台把施工工序、测点记录和有限元结果映射到同一座三维桥梁上。选定构件和时间窗，即可追踪实测响应从何时、何处开始偏离预测。</p>
+        </div>
+        <figure>
+          <div class="figure-scroll"><img data-card-image alt="桥梁数字孪生平台界面，包含三维桥体、施工时间轴、结构响应曲线和预警面板" width="1586" height="992" decoding="async"></div>
+          <figcaption><span>平台界面 · 脱敏展示，数据为模拟值</span><button type="button" class="zoom" aria-haspopup="dialog" aria-controls="photo">查看大图</button></figcaption>
+        </figure>
+        <div class="case-body project-notes">
+          <div><h3>施工推演与模型校核</h3><p>沿时间轴回放拼装、滑移与支承转换，跟踪应力、位移和多支点同步偏差。对比模型更新前后的残差，评估校准效果。</p></div>
+          <div><h3>运营监测与预警处置</h3><p>运营阶段沿用同一套构件编号。由预警定位到测点后，可调出历史响应和处置记录，并补充本次复核结果。</p></div>
+        </div>
       </template>
       <button class="work-card" type="button" data-work="bridge-archtwin" aria-haspopup="dialog">
-        <span class="artwork"><img src="./assets/bridge-archtwin.webp" alt="" loading="lazy" width="1200" height="750" decoding="async"></span>
-        <span class="card-caption"><span><strong>ARCHTWIN · 钢拱桥滑移数字孪生</strong><small>工况仿真 · 监测残差分析</small></span><span class="medium">施工仿真</span><span class="open-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 20 20 4M4.5 4H20v15.5"/></svg></span></span>
-        <span class="tool-summary">模拟支撑偏移和测点离线，逐点跟踪滑移过程中的位移残差。</span>
+        <span class="artwork"><img src="./assets/archtwin-zh.svg" data-en-src="./assets/archtwin-en.svg" alt="" loading="lazy" width="1200" height="750" decoding="async"></span>
+        <span class="project-field"><svg viewBox="0 0 32 24" width="32" height="24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 17h30M3 17Q16-10 29 17M8 10.2V17m5-12.5V17m6-12.5V17m5-6.8V17M10 21h12m-3-2.5L22 21l-3 2.5"/></svg>残差分析</span>
+        <span class="card-caption"><strong>ARCHTWIN · 钢拱桥滑移仿真</strong><span class="open-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></span></span>
+        <span class="tool-summary">分别模拟支撑偏移和测点离线，沿滑移进程逐点比对位移残差，区分结构异常与数据缺失。</span>
       </button>
       <template id="detail-bridge-archtwin">
-        <div class="case-intro"><p class="venue">ARCHTWIN · 钢拱桥滑移施工仿真</p>
-          <h2 id="case-title">ARCHTWIN · 钢拱桥滑移数字孪生</h2><p id="case-summary">系统将滑移进度、测点位置和预测残差关联到三维桥体。以正常滑移为基准，可对比支撑状态变化与监测中断对施工判断的影响。</p></div>
-        <figure><div class="figure-scroll"><img data-card-image alt="ARCHTWIN 钢拱桥滑移仿真界面，展示三维桥体、选中测点、滑移进度和工况切换" width="1200" height="750" decoding="async"></div>
-        <figcaption><span>滑移工况与测点响应对比</span><button type="button" class="zoom" aria-haspopup="dialog" aria-controls="photo">查看大图</button></figcaption></figure>
-        <div class="case-body"><p>选定测点后，可沿滑移进程对照模拟读数、预测位移与风险提示，区分结构响应偏离预测和传感器数据缺失两类情形。所有工况均使用合成数据。</p></div>
+        <div class="case-intro">
+          <p class="venue">数字孪生 · 位移残差分析</p>
+          <h2 id="case-title">ARCHTWIN · 钢拱桥滑移仿真</h2>
+          <p id="case-summary">以正常滑移为基准，切换支撑偏移或测点离线工况。三维视图把滑移进度、传感器位置和位移残差关联起来，便于对照同一施工阶段下的不同响应。</p>
+        </div>
+        <figure>
+          <div class="figure-scroll"><img data-card-image alt="ARCHTWIN 钢拱桥滑移仿真界面，展示三维桥体、选中测点、滑移进度和工况切换" width="1200" height="750" decoding="async"></div>
+          <figcaption><span>滑移仿真 · 所有工况均使用合成数据</span><button type="button" class="zoom" aria-haspopup="dialog" aria-controls="photo">查看大图</button></figcaption>
+        </figure>
+        <div class="case-body project-notes">
+          <div><h3>支撑偏移</h3><p>跟踪选定测点的模拟位移与模型预测之差，观察偏差如何随滑移进度变化，并对照风险提示。</p></div>
+          <div><h3>测点离线</h3><p>模拟监测中断，查看哪些位置缺少有效读数，避免把数据缺口误判为结构位移突变。</p></div>
+        </div>
       </template>
       </div>
     </section>
